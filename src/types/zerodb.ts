@@ -53,10 +53,31 @@ export interface SearchVectorRequest {
   filter?: Record<string, any>;
 }
 
+/**
+ * Response from POST .../database/vectors/search (schema: VectorSearchResult).
+ *
+ * Field names are snake_case because that is what the API sends and this SDK
+ * performs no case conversion. They were previously declared as `totalCount`
+ * and `searchTimeMs`, which are never present on the wire, so both read
+ * `undefined` at runtime while the compiler guaranteed `number`. Refs #3
+ */
 export interface SearchVectorResponse {
   vectors: Vector[];
-  totalCount: number;
-  searchTimeMs: number;
+  total_count: number;
+  search_time_ms: number;
+}
+
+/**
+ * Response from POST .../database/memory/search (schema: MemorySearchResult).
+ *
+ * Note the collection key is `memories`, NOT `vectors` — the two search
+ * endpoints return different keys, so these interfaces must stay distinct.
+ * Refs #3
+ */
+export interface SearchMemoryResponse {
+  memories: Memory[];
+  total_count: number;
+  search_time_ms: number;
 }
 
 export interface BatchUpsertRequest {
