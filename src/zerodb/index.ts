@@ -12,6 +12,7 @@ import type {
   UpsertVectorRequest,
   SearchVectorRequest,
   SearchVectorResponse,
+  SearchMemoryResponse,
   BatchUpsertRequest,
   Memory,
   StoreMemoryRequest,
@@ -166,8 +167,10 @@ export class ZeroDBClient {
     /**
      * Search memories
      */
-    search: async (projectId: string, data: SearchMemoryRequest): Promise<ApiResponse<Memory[]>> => {
-      return this.client.post<Memory[]>(`/projects/${projectId}/database/memory/search`, data);
+    search: async (projectId: string, data: SearchMemoryRequest): Promise<ApiResponse<SearchMemoryResponse>> => {
+      // The endpoint returns a MemorySearchResult object
+      // ({memories, total_count, search_time_ms}), not a bare array. Refs #3
+      return this.client.post<SearchMemoryResponse>(`/projects/${projectId}/database/memory/search`, data);
     },
 
     /**
